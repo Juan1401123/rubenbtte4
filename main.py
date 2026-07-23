@@ -24,7 +24,7 @@ from selenium.common.exceptions import ElementNotInteractableException
 
 # %%
 options = Options()
-urlcats=['https://www.newark.com/c/sensors-transducers/sensors/optical-sensors/photoelectric-sensors?searchref=searchlookahead']
+urlcats=['https://www.newark.com/c/sensors-transducers/sensors/optical-sensors/photoelectric-sensors?searchref=searchlookahead']#aqui pones el enlace de categoria a extraer
 
 options.add_argument('--disable-application-cache')
 options.add_argument('--disable-blink-features=AutomationControlled')
@@ -77,9 +77,9 @@ for e in urlcats:
     WebDriverWait(driver, 15).until(
     EC.visibility_of_element_located((By.TAG_NAME, "h1")))
     while descnum==1:
-        WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.TAG_NAME, "tbody"))
+        WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.TAG_NAME, "tbody")))
         url_actual = driver.current_url
-        inicio = time.time())
+        inicio = time.time()
         driver.execute_script("window.scrollBy(0, 5700);")
         page=BeautifulSoup(driver.page_source, 'html.parser')
         table=page.find('tbody',class_=re.compile('ProductListerTablestyles'))    
@@ -186,8 +186,7 @@ for e in urlcats:
             descnum=0
         try:
             WebDriverWait(driver, 20).until(
-            lambda d: d.current_url != url_actual
-              )
+            lambda d: d.current_url != url_actual)
         except:
            descnum = 0
             
@@ -198,6 +197,6 @@ for e in urlcats:
 sample=pd.DataFrame({'Mfr_Part':Mfr_Part,'Quantity_Available':Quantity_Available,'Price':Price,'Product_Status':Product_Status,'Manufacturer_Description':Manufacturer_Description,'Availability':Availability,'Sensing_Method':Sensing_Method,'Sensing_Distance':Sensing_Distance,'Response_Time':Response_Time,'Order_Code':Order_Code,'sensor_type':sensor_type,'Sensing_Range_Max':Sensing_Range_Max,'Sensor_Mounting':Sensor_Mounting,'Sensor_Output_Type':Sensor_Output_Type,'Gap_Width':Gap_Width,'Colour_Processing_Mode':Colour_Processing_Mode,'Aperture_Width':Aperture_Width})
 
 # %%
-sample.to_excel('newarkPhotoelectricSensors1.xlsx', index=False)
+sample.to_excel('newarkPhotoelectricSensors1.xlsx', index=False)#nombre del documento
 
 
